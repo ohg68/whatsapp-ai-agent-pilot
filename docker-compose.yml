@@ -1,0 +1,35 @@
+services:
+  agent:
+    build: .
+    container_name: whatsapp-ai-agent
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - PORT=8080
+      - MEMORY_BACKEND=sqlite
+      - SQLITE_PATH=/app/data/memory.db
+    volumes:
+      - agent_data:/app/data
+      - ./config:/app/config:ro
+    ports:
+      - "8080:8080"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: whatsapp-ai-caddy
+    restart: unless-stopped
+    depends_on:
+      - agent
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  agent_data:
+  caddy_data:
+  caddy_config:

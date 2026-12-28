@@ -1,0 +1,5 @@
+# Reemplaza tu-dominio.com por el dominio que apunta a tu VPS / Compute Engine
+# Caddy genera y renueva el certificado HTTPS automáticamente (obligatorio para el Webhook de Meta).
+tu-dominio.com {
+    reverse_proxy agent:8080
+}
